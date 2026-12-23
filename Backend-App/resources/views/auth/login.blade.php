@@ -41,7 +41,7 @@
                                 </div>
 
                                 <div class="pt-0">
-                                    <form method="POST" action="{{ route('admin.login') }}">
+                                    <form method="POST" action="{{ route('login') }}">
                                         @csrf
                                         <div class="form-group mb-3">
                                             <label for="emailaddress" class="form-label">Email address</label>
