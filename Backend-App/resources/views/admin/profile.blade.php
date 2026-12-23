@@ -1,4 +1,3 @@
-
 @extends('admin.master')
 
 @section('admin')
@@ -89,7 +88,7 @@
 
                                                             </div>
                                                         </div>
-                                                         <button type="submit" class="btn btn-primary">Save Changes</button>
+                                                        <button type="submit" class="btn btn-primary">Save Changes</button>
 
 
 
@@ -110,34 +109,46 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="card-body mb-0">
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Old Password</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="password" placeholder="Old Password">
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">New Password</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="password" placeholder="New Password">
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Confirm Password</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="password" placeholder="Confirm Password">
-                                                        </div>
-                                                    </div>
+                                                <form action="{{route('user.password.update')}}" method="post">
+                                                    @csrf
 
-                                                    <div class="form-group row">
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <button type="submit" class="btn btn-primary">Change Password</button>
-                                                            <button type="button" class="btn btn-danger">Cancel</button>
-                                                        </div>
-                                                    </div>
+                                                    <div class="card-body mb-0">
+                                                        <div class="form-group mb-3 row">
+                                                            <label class="form-label">Old Password</label>
+                                                            <div class="col-lg-12 col-xl-12">
+                                                                <input class="form-control @error('old_password') is-invalid @enderror" name="old_password" type="password" placeholder="Old Password" id="old_password">
+                                                                @error('old_password')
+                                                                <span class="text-danger">{{$message}}</span>
 
-                                                </div><!--end card-body-->
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group mb-3 row">
+                                                            <label class="form-label">New Password</label>
+                                                            <div class="col-lg-12 col-xl-12">
+                                                                <input class="form-control @error('new_password') is-invalid @enderror" name="new_password" type="password" placeholder="New Password" id="new_password">
+                                                                @error('new_password')
+                                                                <span class="text-danger">{{$message}}</span>
+
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group mb-3 row">
+                                                            <label class="form-label">Confirm Password</label>
+                                                            <div class="col-lg-12 col-xl-12">
+                                                                <input class="form-control" type="password" placeholder="Confirm Password" id="new_password_confirmation" name="new_password_confirmation">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group row">
+                                                            <div class="col-lg-12 col-xl-12">
+                                                                <button type="submit" class="btn btn-primary">Change Password</button>
+                                                                <button type="button" class="btn btn-danger">Cancel</button>
+                                                            </div>
+                                                        </div>
+
+                                                    </div><!--end card-body-->
+                                                </form>
                                             </div>
                                         </div>
 
@@ -156,16 +167,15 @@
     </div>
 
     <script type="text/javascript">
-        $(document).ready(function(){
-            $('#image').change(function(e){
-                var reader=new FileReader();
-                reader.onload=function(e){
-                    $('#showImage').attr('src',e.target.result);
+        $(document).ready(function() {
+            $('#image').change(function(e) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#showImage').attr('src', e.target.result);
                 }
                 reader.readAsDataURL(e.target.files['0']);
             })
         })
-
     </script>
 
     @endsection

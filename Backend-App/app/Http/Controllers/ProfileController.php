@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -42,7 +43,12 @@ class ProfileController extends Controller
         }
 
         $data->save();
-        return redirect()->back();
+        $notofication=array(
+            'message'=>'Profile Updated Successfully',
+            'alert-type'=>'success'
+
+        );
+        return redirect()->back()->with($notofication);
     }//End Function
 
     private function deleteOldImage(string $oldPhotoPath):void{
@@ -50,6 +56,37 @@ class ProfileController extends Controller
         if(file_exists($fullPath)){
             unlink($fullPath);
         }
+    } //End Method
+
+    public function PasswordUpdate(Request $request){
+        $user=Auth::user();
+
+        $request->validate([
+            'old_password'=>'required',
+            'new_password'=>'required|confirmed'
+        ]);
+
+        if(!Hash::check($request->old_password,$user->password)){
+            $notofication=array(
+                'message'=>'Old Password does not Match!',
+                'alert-type'=>'error'
+            );
+            return back()->with($notofication);
+            
+        }
+
+        User::whereId($user->id)->update([
+            'password'=>Hash::make($request->new_password)
+        ]);
+        Auth::logout();
+        $notofication=array(
+            'message'=>'Password Changed Successfully!!',
+            'aler-type'=>'success'
+        );
+        return redirect()->route('login')->with($notofication);
     }
+    //End Method
+
+
 
 }

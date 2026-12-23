@@ -2,6 +2,8 @@
 
 @section('admin')
 
+
+
 <div class="content">
 
         <!-- Start Content-->
@@ -233,5 +235,9 @@
 
         </div> <!-- container-fluid -->
     </div> <!-- content -->
+
+     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
 
     @endsection
