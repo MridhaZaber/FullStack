@@ -81,6 +81,77 @@
                         </ul>
                     </div>
                 </li>
+                <li>
+                    <a href="#GatewayOne" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> Manage Gateway </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="GatewayOne">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('gateway.one')}}" class="tp-link">Gateway One</a>
+                            </li>
+                            <li>
+                                <a href="{{route('gateway.two')}}" class="tp-link">Gateway Two</a>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <a href="#Testimonial" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> Manage Testimonial </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="Testimonial">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('all.testimonial')}}" class="tp-link">All Testimonial</a>
+                            </li>
+                            <li>
+                                <a href="{{route('add.testimonial')}}" class="tp-link">Add Testimonial</a>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <a href="#BlogCategory" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> Manage BlogCategory </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="BlogCategory">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('blog.category')}}" class="tp-link">Blog Category</a>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <a href="#BlogPost" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> Blog Post</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="BlogPost">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('all.blog.post')}}" class="tp-link">All Blog Post</a>
+                            </li>
+                            <li>
+                                <a href="{{route('add.blog.post')}}" class="tp-link">Add Blog Post</a>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
 
                
 
