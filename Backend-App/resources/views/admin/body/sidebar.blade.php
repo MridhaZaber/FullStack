@@ -152,6 +152,40 @@
                         </ul>
                     </div>
                 </li>
+                <li>
+                    <a href="#SiteSetting" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> Site Setting</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="SiteSetting">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('site.setting')}}" class="tp-link">Site Setting</a>
+                            </li>
+                            
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <a href="#Aboutpage" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span> About Page</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="Aboutpage">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{route('about.page')}}" class="tp-link">About Page</a>
+                            </li>
+                            
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
 
                
 
@@ -162,20 +196,15 @@
                 <li>
                     <a href="#sidebarBaseui" data-bs-toggle="collapse">
                         <i data-feather="package"></i>
-                        <span> Components </span>
+                        <span> Contact Page </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="sidebarBaseui">
                         <ul class="nav-second-level">
                             <li>
-                                <a href="ui-accordions.html" class="tp-link">Accordions</a>
+                                <a href="{{route('contact.message')}}" class="tp-link">Contact Message</a>
                             </li>
-                            <li>
-                                <a href="ui-alerts.html" class="tp-link">Alerts</a>
-                            </li>
-                            <li>
-                                <a href="ui-typography.html" class="tp-link">Typography</a>
-                            </li>
+                            
                         </ul>
                     </div>
                 </li>

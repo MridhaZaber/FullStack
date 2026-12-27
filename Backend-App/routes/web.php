@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Backend\AboutPageController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\GatewayController;
 use App\Http\Controllers\Backend\ServiceController;
+use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\TestimonialController;
 use App\Http\Controllers\ProfileController;
@@ -80,20 +82,35 @@ Route::middleware('auth')->group(function () {
         Route::get('/delete/testimonial/{id}', 'DeleteTestimonial')->name('delete.testimonial');
     });
     Route::controller(BlogController::class)->group(function () {
-        Route::get('/blog/category','BlogCategory')->name('blog.category');
-        Route::post('/blog/category/store','BlogCategoryStore')->name('blog.category.store');
-        Route::get('/edit/blog/category/{id}','EditBlogCategpry');
-        Route::post('/blog/category/update','BlogCategoryUpdate')->name('blog.category.update');
-        Route::get('/blog/category/delete/{id}','DeleteBloCategory')->name('delete.blog.category');
-        
+        Route::get('/blog/category', 'BlogCategory')->name('blog.category');
+        Route::post('/blog/category/store', 'BlogCategoryStore')->name('blog.category.store');
+        Route::get('/edit/blog/category/{id}', 'EditBlogCategpry');
+        Route::post('/blog/category/update', 'BlogCategoryUpdate')->name('blog.category.update');
+        Route::get('/blog/category/delete/{id}', 'DeleteBloCategory')->name('delete.blog.category');
     });
 
-     Route::controller(BlogController::class)->group(function () {
+    Route::controller(BlogController::class)->group(function () {
         Route::get('/all/blog/post', 'AllBlogPost')->name('all.blog.post');
         Route::get('/add/blog/post', 'AddBlogPost')->name('add.blog.post');
         Route::post('/store/blog/post', 'StoreBlogPost')->name('store.blog.post');
         Route::get('/edit/blog/post/{id}', 'EditBlogPost')->name('edit.blog.post');
         Route::post('/update/blog/post', 'UpdateBlogPost')->name('update.blog.post');
         Route::get('/delete/blog/post/{id}', 'DeleteBlogPost')->name('delete.blog.post');
+    });
+
+    Route::controller(SettingController::class)->group(function () {
+        Route::get('/site/setting', 'SiteSetting')->name('site.setting');
+        Route::post('/update/site/setting', 'UpdateSiteSetting')->name('update.site.setting');
+
+       
+    });
+
+    Route::controller(AboutPageController::class)->group(function () {
+        Route::get('/about/page','AboutPage')->name('about.page');
+        Route::post('/update/about/page', 'AboutPageUpdate')->name('update.about.page');
+
+        Route::get('/contact/message','ContactMessage')->name('contact.message');
+
+       
     });
 });
