@@ -12,6 +12,16 @@ use Intervention\Image\Drivers\Gd\Driver;
 class AboutPageController extends Controller
 {
 
+
+    //Star aboutpage api
+    public function ApiAboutPage()
+    {
+        $about = AboutPage::find(1);
+        return $about ;
+    }
+
+    //end aboutpage api
+
     public function AboutPage()
     {
         $about = AboutPage::find(1);
@@ -72,8 +82,9 @@ class AboutPageController extends Controller
 
     ////////// Contact us page Method /////////
 
-    public function ContactMessage(){
-        $contact=ContactPage::latest()->get();
-        return view('backend.contact.all_contact' ,compact('contact'));
+    public function ContactMessage()
+    {
+        $contact = ContactPage::latest()->get();
+        return view('backend.contact.all_contact', compact('contact'));
     }
 }

@@ -10,6 +10,25 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class ServiceController extends Controller
 {
+
+//Api Method Star//
+ public function AllServices()
+    {
+        $service = Service::latest()->get();
+        return $service;
+    } //End Method
+
+    public function ShowService($slug){
+        $service=Service::where('slug',$slug)->first();
+        if(!$service){
+            return response()->json(['error'=>'Service not found'],404);
+
+        }
+        return response()->json($service);
+    }
+
+
+//Api Method End//
     public function AllService()
     {
         $service = Service::latest()->get();
@@ -46,7 +65,7 @@ class ServiceController extends Controller
 
             Service::create([
                 'service_name' => $request->service_name,
-                'slug' => strtolower(str_replace('', '-', $request->service_name)),
+                'slug' => strtolower(str_replace(' ', '-', $request->service_name)),
                 'service_short' => $request->service_short,
                 'service_desc' => $request->service_desc,
                 'icon' => $request->icon,

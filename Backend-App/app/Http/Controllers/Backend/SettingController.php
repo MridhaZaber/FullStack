@@ -10,6 +10,16 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class SettingController extends Controller
 {
+
+
+    //Site Setting api start
+    public function ApiSiteSetting()
+    {
+        $siteSetting = SiteSetting::find(1);
+        return $siteSetting;
+    }
+
+    //Site setting api end
     public function SiteSetting()
     {
         $site = SiteSetting::find(1);
@@ -30,12 +40,12 @@ class SettingController extends Controller
             'footer_message' => $request->footer_message,
             'address' => $request->address,
 
-           
+
         ]);
         $notification = array(
             'message' => 'Setting  Updated  Successsfully',
             'alert-type' => 'success'
         );
-         return redirect()->back()->with($notification);
+        return redirect()->back()->with($notification);
     }
 }

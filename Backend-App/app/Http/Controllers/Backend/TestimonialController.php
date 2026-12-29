@@ -8,6 +8,18 @@ use Illuminate\Http\Request;
 
 class TestimonialController extends Controller
 {
+
+    /// Start Api Testimonial//
+
+    public function ApiTestimonial()
+    {
+
+        $testi = Testimonial::latest()->get();
+        return  $testi;
+    }
+
+
+    //End Api Testimonial//
     public function AllTestimonial()
     {
 
@@ -59,14 +71,14 @@ class TestimonialController extends Controller
         return redirect()->route('all.testimonial')->with($notification);
     }
 
-    public function DeleteTestimonial(string $id){
-         $testi = Testimonial::findOrFail($id);
-          Testimonial::findOrFail($id)->delete();
-         $notification = array(
+    public function DeleteTestimonial(string $id)
+    {
+        $testi = Testimonial::findOrFail($id);
+        Testimonial::findOrFail($id)->delete();
+        $notification = array(
             'message' => 'Testimonial Deleted Successsfully',
             'alert-type' => 'success'
         );
         return redirect()->route('all.testimonial')->with($notification);
-
     }
 }

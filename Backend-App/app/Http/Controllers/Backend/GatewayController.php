@@ -11,7 +11,32 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class GatewayController extends Controller
 {
-    public function GatewayOne()
+    
+//Start Gatewauone api///
+
+public function ApiGatewayOne()
+    {
+        $getone = Gatewayone::find(1);
+        return $getone;
+    }
+
+//End Gatewayone api///
+    
+//Start Gatewaytwo api///
+
+public function ApiGatewayTwo()
+    {
+        $gettwo = GatewayTwo::find(1);
+        return $gettwo;
+    }
+
+//End Gatewauone api///
+
+
+
+
+
+public function GatewayOne()
     {
         $getone = Gatewayone::find(1);
         return view('backend.gateway.gateway_one', compact('getone'));

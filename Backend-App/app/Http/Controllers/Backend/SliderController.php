@@ -11,6 +11,14 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class SliderController extends Controller
 {
+    //Start Slider Api
+    public function ApiAllSlider()
+    {
+        $slider = Slider::latest()->get();
+        return $slider;
+    } //End Method
+
+    ///End Slider API
     public function AllSlider()
     {
         $slider = Slider::latest()->get();
