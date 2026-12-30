@@ -116,7 +116,7 @@ class ServiceController extends Controller
 
             $service->update([
                 'service_name' => $request->service_name,
-                'slug' => strtolower(str_replace('', '-', $request->service_name)),
+                'slug' => strtolower(str_replace(' ', '-', $request->service_name)),
                 'service_short' => $request->service_short,
                 'service_desc' => $request->service_desc,
                 'icon' => $request->icon,
@@ -130,7 +130,7 @@ class ServiceController extends Controller
         } else {
             $service->update([
                 'service_name' => $request->service_name,
-                'slug' => strtolower(str_replace('', '-', $request->service_name)),
+                'slug' => strtolower(str_replace(' ', '-', $request->service_name)),
                 'service_short' => $request->service_short,
                 'service_desc' => $request->service_desc,
                 'icon' => $request->icon,
